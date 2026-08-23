@@ -39,6 +39,24 @@ class WorkoutPlanSelectionPage extends StatelessWidget {
             ),
             SizedBox(height: 20),
 
+            // Build a personalized weekly plan
+            ElevatedButton.icon(
+              onPressed: () => context.go('/planBuilder'),
+              icon: Icon(Icons.auto_awesome, size: 24),
+              label: Text(
+                "Build My Weekly Plan",
+                style: TextStyle(fontSize: 18),
+              ),
+              style: ElevatedButton.styleFrom(
+                minimumSize: Size(double.infinity, 50),
+                backgroundColor: Colors.teal.shade700,
+                foregroundColor: Colors.white,
+                shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(12)),
+              ),
+            ),
+            SizedBox(height: 20),
+
             // Standard Workout Selection
             GestureDetector(
               onTap: () => context.go('/standardWorkoutRecording'),

@@ -12,7 +12,12 @@ import 'group_workouts/competitive_workout_page.dart';
 import 'group_workouts/group_workouts_results_screen.dart';
 import 'group_workouts/join_collaborative_workout_page.dart';
 import 'group_workouts/join_competitive_workout_page.dart';
+import 'models/user_profile_model.dart';
+import 'models/weekly_schedule_model.dart';
 import 'models/workout_model.dart';
+import 'plan_builder/generating_plan_page.dart';
+import 'plan_builder/plan_builder_page.dart';
+import 'plan_builder/weekly_plan_result_page.dart';
 import 'services/database_service.dart';
 import 'splash_screen.dart';
 import 'workout_details/download_workout_input_page.dart';
@@ -200,6 +205,30 @@ final _router = GoRouter(
             isCompetitive: true,
           );
         }),
+    GoRoute(
+      path: '/planBuilder',
+      builder: (context, state) => const PlanBuilderPage(),
+    ),
+    GoRoute(
+      path: '/planBuilder/generating',
+      builder: (context, state) {
+        final profile = state.extra as UserProfile?;
+        if (profile == null) {
+          return ErrorPage("Profile data is missing.");
+        }
+        return GeneratingPlanPage(profile: profile);
+      },
+    ),
+    GoRoute(
+      path: '/planBuilder/result',
+      builder: (context, state) {
+        final schedule = state.extra as WeeklySchedule?;
+        if (schedule == null) {
+          return ErrorPage("Generated plan is missing.");
+        }
+        return WeeklyPlanResultPage(schedule: schedule);
+      },
+    ),
   ],
 );
 
