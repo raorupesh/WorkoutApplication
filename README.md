@@ -1,4 +1,6 @@
-# <img src="docs/branding/project-icon.png" width="44" alt=""> Workout Application
+![WorkoutRival project preview](docs/branding/github-social-preview.png)
+
+# Workout Application
 
 **Workout Application** is a **mobile app** built with **Flutter** and **Firebase** that lets users **download workouts from URLs**, track exercises, and compete with friends. Users can perform workouts **solo** or start **friendly competitions** by scanning a QR code with friends. Scores are assigned based on completed targets, making fitness engaging, social, and goal-oriented.  
 
